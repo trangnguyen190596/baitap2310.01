@@ -1,95 +1,218 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // --- HIỆU ỨNG FADE-IN KHI CUỘN TRANG ---
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, {
-        threshold: 0.1
-    });
+/* Thiết lập font chữ và màu nền */
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f8f8;
+}
 
-    const elementsToFadeIn = document.querySelectorAll('.fade-in');
-    elementsToFadeIn.forEach(el => observer.observe(el));
+/* Định dạng Logo và Header */
+.header {
+    background-color: white;
+    padding: 20px 0;
+    text-align: center;
+    border-bottom: 3px solid #e83e8c; /* Đường viền màu hồng */
+}
 
-    // --- LOGIC CHO MODAL ĐẶT HÀNG (SỬ DỤNG FORMSPREE) ---
-    const orderModal = document.getElementById('orderModal');
-    const closeButton = document.querySelector('.close-button');
-    const addToCartButtons = document.querySelectorAll('.product-card .cta-button');
-    const orderForm = document.getElementById('orderForm');
-    const modalTitle = document.getElementById('modalTitle');
-    const productNameInput = document.getElementById('productNameInput');
-    const submitButton = orderForm.querySelector('.form-submit-button');
+.logo-container {
+    padding: 10px;
+}
 
-    function openModal() {
-        orderModal.style.display = 'flex';
+.logo {
+    width: 150px; /* Điều chỉnh kích thước logo */
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    color: #e83e8c; /* Màu chữ hồng */
+    font-size: 2.5em;
+    margin: 0;
+}
+
+.tagline {
+    color: #d42b78;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+/* Phần Banner (Hình ảnh xe khách màu hồng) */
+.hero-banner {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('xe-khach-hong.jpg') no-repeat center center/cover; /* GIẢ LẬP: Thay 'xe-khach-hong.jpg' bằng hình ảnh thực tế */
+    color: white;
+    text-align: center;
+    padding: 150px 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.hero-banner h2 {
+    font-size: 2em;
+    margin-top: 0;
+}
+
+/* Nút Kêu gọi Hành động (CTA) */
+.cta-button {
+    display: inline-block;
+    background-color: #e83e8c; /* Màu hồng đậm */
+    color: white;
+    text-decoration: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    background-color: #d42b78; /* Hồng nhạt hơn khi hover */
+}
+
+/* Phần Phân khúc giá */
+.price-segments {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 60px 20px;
+    background-color: white;
+}
+
+.segment-card {
+    background-color: #fefefe;
+    border: 1px solid #e83e8c;
+    border-radius: 10px;
+    padding: 30px;
+    width: 45%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.segment-card:hover {
+    transform: translateY(-10px);
+}
+
+.segment-card h3 {
+    color: #d42b78;
+    font-size: 1.5em;
+    margin-top: 0;
+    border-bottom: 2px solid #f09cc9;
+    padding-bottom: 10px;
+}
+
+.price-box {
+    background-color: #ffefff; /* Nền màu hồng rất nhạt */
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px dashed #e83e8c;
+}
+
+.price-label {
+    display: block;
+    color: #333;
+    font-size: 0.9em;
+}
+
+.price-amount {
+    color: #e83e8c; /* Giá vé màu hồng nổi bật */
+    font-size: 2.2em;
+    font-weight: 700;
+}
+
+.segment-card ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.segment-card ul li {
+    padding: 8px 0;
+    border-bottom: 1px dotted #ccc;
+}
+
+/* Nút CTA phụ */
+.secondary-cta {
+    background-color: #555;
+}
+
+.secondary-cta:hover {
+    background-color: #333;
+}
+
+/* Phần Đặt vé (Form) */
+.booking-section {
+    background-color: #e83e8c; /* Màu nền hồng cho form */
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.booking-section h2 {
+    font-size: 2em;
+}
+
+.booking-form input, 
+.booking-form select {
+    width: 90%;
+    max-width: 450px;
+    padding: 15px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.booking-form button[type="submit"] {
+    background-color: #ffc107; /* Màu vàng nổi bật để tương phản */
+    color: #333;
+    padding: 15px 50px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.booking-form button[type="submit"]:hover {
+    background-color: #ff9800;
+}
+
+/* Phần Chân trang */
+.footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.9em;
+}
+
+.footer p {
+    margin: 5px 0;
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 768px) {
+    .price-segments {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .segment-card {
+        width: 100%;
+        margin-bottom: 20px;
     }
 
-    function closeModal() {
-        orderModal.style.display = 'none';
+    .hero-banner {
+        padding: 80px 20px;
     }
-
-    addToCartButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            const productCard = button.closest('.product-card');
-            const productName = productCard.querySelector('h3').textContent;
-            modalTitle.textContent = `Đặt mua: ${productName}`;
-            productNameInput.value = productName;
-            openModal();
-        });
-    });
-
-    closeButton.addEventListener('click', closeModal);
-
-    window.addEventListener('click', (event) => {
-        if (event.target === orderModal) {
-            closeModal();
-        }
-    });
-
-    // Xử lý sự kiện submit form - Gửi bằng FORMSPREE
-    orderForm.addEventListener('submit', function(event) {
-        event.preventDefault(); // Ngăn chặn hành vi mặc định của form
-
-        const form = event.target;
-        const formData = new FormData(form);
-        const originalButtonText = submitButton.textContent;
-        
-        submitButton.textContent = 'Đang gửi...';
-        submitButton.disabled = true;
-
-        // Gửi dữ liệu đến endpoint của Formspree bằng fetch
-        fetch(form.action, {
-            method: form.method,
-            body: formData,
-            headers: {
-                'Accept': 'application/json' // Yêu cầu Formspree trả về JSON
-            }
-        }).then(response => {
-            if (response.ok) {
-                // Nếu gửi thành công
-                alert('Đặt hàng thành công!\nChúng tôi đã nhận được thông tin và sẽ liên hệ với bạn sớm nhất. Cảm ơn bạn!');
-                form.reset();
-                closeModal();
-            } else {
-                // Nếu có lỗi từ phía server
-                response.json().then(data => {
-                    if (Object.hasOwn(data, 'errors')) {
-                        alert(data["errors"].map(error => error["message"]).join(", "));
-                    } else {
-                        alert('Đã có lỗi xảy ra. Vui lòng thử lại.');
-                    }
-                })
-            }
-        }).catch(error => {
-            // Nếu có lỗi mạng
-            console.error('Error:', error);
-            alert('Gửi đơn hàng thất bại do lỗi mạng. Vui lòng kiểm tra kết nối và thử lại.');
-        }).finally(() => {
-            // Khôi phục lại trạng thái nút bấm dù thành công hay thất bại
-            submitButton.textContent = originalButtonText;
-            submitButton.disabled = false;
-        });
-    });
-});
+}
